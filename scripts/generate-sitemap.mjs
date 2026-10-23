@@ -10,6 +10,10 @@ const routes = [
   '/doctors',
   '/gallery',
   '/contact',
+  '/careers',
+  '/blog',
+  '/blog/pulmonologist-in-nizamabad',
+  '/blog/eye-allergy-treatment-in-nizamabad',
 ];
 
 function buildUrl(pathname) {

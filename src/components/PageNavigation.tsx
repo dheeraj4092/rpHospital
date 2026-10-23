@@ -10,6 +10,7 @@ import {
   IconPhoto,
   IconPhone,
   IconBriefcase,
+  IconArticle,
 } from '@tabler/icons-react';
 
 interface NavItem {
@@ -26,6 +27,7 @@ const allPages: NavItem[] = [
   { path: '/services', label: 'Services', icon: IconStethoscope, color: '#10B981', desc: 'Medical specialties' },
   { path: '/doctors', label: 'Doctors', icon: IconUserHeart, color: '#8B5CF6', desc: 'Meet our specialists' },
   { path: '/gallery', label: 'Gallery', icon: IconPhoto, color: '#EC4899', desc: 'Our facility photos' },
+  { path: '/blog', label: 'Blog', icon: IconArticle, color: '#0EA5E9', desc: 'Health guides' },
   { path: '/careers', label: 'Careers', icon: IconBriefcase, color: '#22C55E', desc: 'Join our team' },
   { path: '/contact', label: 'Contact', icon: IconPhone, color: '#F59E0B', desc: 'Reach us anytime' },
 ];
@@ -272,7 +274,7 @@ export default function PageNavigation() {
           >
             Quick Navigation
           </p>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
+          <div className="grid grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-3">
             {allPages.map((page) => {
               const Icon = page.icon;
               const isActive = page.path === location.pathname;

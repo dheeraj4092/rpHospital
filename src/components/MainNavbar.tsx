@@ -10,6 +10,7 @@ import {
   IconPhoto,
   IconPhone,
   IconBriefcase,
+  IconArticle,
   IconMenu2,
   IconX,
 } from '@tabler/icons-react';
@@ -24,6 +25,7 @@ const navLinks = [
   { label: 'Services', path: '/services', icon: IconStethoscope, exact: false },
   { label: 'Doctors', path: '/doctors', icon: IconUserHeart, exact: false },
   { label: 'Gallery', path: '/gallery', icon: IconPhoto, exact: false },
+  { label: 'Blog', path: '/blog', icon: IconArticle, exact: false },
   { label: 'Careers', path: '/careers', icon: IconBriefcase, exact: false },
   { label: 'Contact', path: '/contact', icon: IconPhone, exact: false },
 ];
