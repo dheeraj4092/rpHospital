@@ -14,6 +14,10 @@ const routes = [
   '/blog',
   '/blog/pulmonologist-in-nizamabad',
   '/blog/eye-allergy-treatment-in-nizamabad',
+  '/blog/allergic-asthma',
+  '/blog/pulmonary-function-test-pft',
+  '/blog/myopia-nearsightedness',
+  '/blog/chalazion-causes-symptoms-treatment',
 ];
 
 function buildUrl(pathname) {

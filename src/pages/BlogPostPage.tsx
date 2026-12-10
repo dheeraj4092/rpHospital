@@ -146,6 +146,7 @@ export default function BlogPostPage() {
         title={post.metaTitle}
         description={post.description}
         canonicalPath={path}
+        image={post.image?.src}
         structuredData={[
           breadcrumbJsonLd([
             { label: 'Home', path: '/' },
@@ -157,6 +158,7 @@ export default function BlogPostPage() {
             '@type': 'BlogPosting',
             headline: post.title,
             description: post.description,
+            ...(post.image && { image: getCanonicalUrl(post.image.src) }),
             datePublished: post.publishedAt,
             dateModified: post.publishedAt,
             mainEntityOfPage: getCanonicalUrl(path),
@@ -200,6 +202,16 @@ export default function BlogPostPage() {
               {post.readMinutes} min read
             </span>
           </div>
+
+          {post.image && (
+            <img
+              src={post.image.src}
+              alt={post.image.alt}
+              width={post.image.width}
+              height={post.image.height}
+              className="mb-8 h-auto w-full rounded-2xl"
+            />
+          )}
 
           {/* Intro */}
           <div className="space-y-4 mb-8">
@@ -308,6 +320,21 @@ export default function BlogPostPage() {
                 {post.conclusion}
               </p>
             </section>
+
+            {post.resources?.length ? (
+              <section>
+                <h2 className="text-[20px] sm:text-[24px] font-extrabold leading-[1.3] mb-4" style={navyStyle}>
+                  Sources and further reading
+                </h2>
+                <ul className="list-disc pl-6 space-y-2 marker:text-[#F7941D]" style={textStyle}>
+                  {post.resources.map(({ label, href }) => (
+                    <li key={href} className="text-[15px] leading-[1.7] underline underline-offset-4">
+                      {href.startsWith('/') ? <Link to={href}>{label}</Link> : <a href={href}>{label}</a>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
             {/* CTA */}
             <div

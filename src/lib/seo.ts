@@ -177,7 +177,7 @@ export const routeMeta = {
   },
   '/blog': {
     title: 'Health Blog',
-    description: 'Doctor-led health guides from RP Super Speciality Hospital, Nizamabad, on lung care, eye care, symptoms, tests and treatment.',
+    description: 'Health guides from RP Super Speciality Hospital, Nizamabad, on lung care, eye care, symptoms, tests and treatment.',
   },
   '/careers': {
     title: 'Careers at RP Super Speciality Hospital',

@@ -27,14 +27,1152 @@ export interface BlogPost {
   doctorId: string;
   publishedAt: string; // ISO date
   readMinutes: number;
+  image?: { src: string; alt: string; width: number; height: number };
   intro: string[];
   quickAnswer: string;
   sections: BlogSection[];
   faqs: BlogFaq[];
   conclusion: string;
+  resources?: { label: string; href: string }[];
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'allergic-asthma',
+    image: {
+      src: '/blog-images/allergic-asthma.webp',
+      alt: 'A child uses an inhaler at a clinic visit.',
+      width: 1672,
+      height: 941,
+    },
+    title: 'Allergic Asthma: Symptoms, Triggers and What Helps',
+    metaTitle: 'Allergic Asthma: Symptoms, Triggers and Treatment',
+    description: 'Allergic asthma can cause cough and wheeze around dust, pollen or pets. Learn the symptoms, triggers and treatment, and when to see a lung specialist.',
+    category: 'Pulmonology',
+    doctorId: 'doc-1',
+    publishedAt: '2026-12-10',
+    readMinutes: 6,
+    intro: [
+      "You sweep the room and start coughing. Your child wheezes after hugging the neighbour's cat. Every winter morning your chest feels tight, and by noon you've almost forgotten about it.",
+      "If this sounds familiar, allergic asthma could be one explanation. It's asthma set off by things your body is allergic to. It can't be cured, but with the right care most people can control it well.",
+    ],
+    quickAnswer: 'Allergic asthma can cause coughing, wheezing, chest tightness or shortness of breath after exposure to an allergen. A lung specialist can check your symptoms and use breathing tests to help confirm asthma.',
+    sections: [
+      {
+        heading: 'Key takeaways',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Allergic asthma happens when an allergy, such as to dust mites or pollen, triggers asthma symptoms in the lungs.',
+              'Common signs are cough, wheeze (a whistling sound while breathing), chest tightness and breathlessness.',
+              'A doctor confirms it with your history, a breathing test and sometimes skin or blood allergy tests.',
+              'Treatment usually includes an inhaled steroid medicine, a plan for flare-ups and limiting your own triggers.',
+              'Rapidly worsening breathing, or no relief from a reliever inhaler, is an emergency.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What is allergic asthma?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Asthma is a long-term condition in which the airways swell and tighten, and may make extra mucus. Air has less room to move, so breathing feels harder.',
+          },
+          {
+            type: 'paragraph',
+            text: 'In allergic asthma, your immune system treats a harmless thing, like pollen, as a threat. The reaction that makes some people sneeze can also affect the lungs.',
+          },
+          {
+            type: 'paragraph',
+            text: "Think of a smoke alarm that goes off when you're only making toast. The alarm works, but it's far too sensitive.",
+          },
+          {
+            type: 'paragraph',
+            text: 'Not everyone with allergies has asthma, and not all asthma comes from allergies. A family history of allergies, hay fever or eczema raises the chance.',
+          },
+        ],
+      },
+      {
+        heading: 'What are the symptoms of allergic asthma?',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'A cough that keeps returning, often at night or early morning',
+              'Wheezing, especially when breathing out',
+              'Shortness of breath',
+              'Chest tightness',
+              'Sleep broken by coughing or breathlessness',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: "You may also have a blocked or runny nose, sneezing or itchy eyes. Symptoms come and go, so feeling fine today doesn't rule asthma out. Other illnesses can look similar, which is why testing matters.",
+          },
+        ],
+      },
+      {
+        heading: 'Common triggers at home and outside',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Trigger', 'Where you might meet it'],
+            rows: [
+              ['House dust mites', 'Mattresses, pillows, blankets, soft furnishings'],
+              ['Pollen', 'Grass, trees and weeds, often in certain seasons'],
+              ['Mould', 'Damp walls, bathrooms, leaking corners'],
+              ['Pet dander (flakes of skin)', 'Cats, dogs and other furry animals'],
+              ['Cockroach particles', 'Kitchens, drains, food storage areas'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: "Some things aren't allergens but can still set off symptoms: tobacco smoke, incense or firecracker smoke, air pollution, strong perfumes, colds, cold air, exercise and stress.",
+          },
+          {
+            type: 'paragraph',
+            text: "Certain medicines can be a problem too, including some painkillers and blood pressure drugs called beta-blockers. Tell your doctor you have breathing symptoms before taking anything new. Don't stop a prescribed medicine on your own.",
+          },
+        ],
+      },
+      {
+        heading: 'How is allergic asthma diagnosed?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "There's no single test. Your doctor puts a few pieces together.",
+          },
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Your story. When symptoms start, what seems to set them off, and who else in the family has allergies.',
+              "A breathing test. In spirometry, you blow hard into a tube. It's often repeated after an inhaled medicine to see if airflow improves. A peak flow meter is another option.",
+              'Allergy tests. A skin prick or blood test can help show which allergens your body reacts to. The result has to match your symptoms.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'A chest examination can sound completely normal between flare-ups. Your doctor may also check for other causes of cough, including tuberculosis.',
+          },
+        ],
+      },
+      {
+        heading: 'Allergic asthma treatment: what helps',
+        blocks: [
+          { type: 'paragraph', text: 'Treatment is chosen for you, and may change over time.' },
+          {
+            type: 'paragraph',
+            text: 'Inhaled medicines. Inhalers send medicine straight to the lungs. Inhaled corticosteroids calm the swelling in your airways. Reliever medicines open tight airways quickly.',
+          },
+          {
+            type: 'paragraph',
+            text: "The 2026 GINA guidance, a global asthma strategy, advises against treating asthma with a short-acting reliever (such as salbutamol) alone. If that's the only inhaler you use, ask your doctor for a review. Don't change anything yourself.",
+          },
+          {
+            type: 'paragraph',
+            text: "Allergy treatment. Treating a blocked or runny nose is part of asthma care. For some people, a doctor may suggest immunotherapy (small, controlled amounts of an allergen over time, as shots or under-the-tongue tablets). It isn't suitable for everyone.",
+          },
+          {
+            type: 'paragraph',
+            text: 'Specialist medicines. If asthma stays severe despite regular treatment, a specialist may consider injectable medicines called biologics.',
+          },
+        ],
+      },
+      {
+        heading: 'What you can do today',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "Find out what you react to before spending money on special covers or gadgets. Allergen avoidance makes most sense for triggers you're sensitive to.",
+          },
+          {
+            type: 'list',
+            items: [
+              'Keep a two-week diary of symptoms, places and activities.',
+              'Keep tobacco smoke out of your home and vehicle.',
+              'If dust mites are your trigger, ask your doctor which bedding and cleaning steps are worth it.',
+              'Fix damp patches if mould affects you.',
+              'Stay active. Ask your doctor how to manage symptoms during exercise.',
+              'Ask which vaccines, such as the flu vaccine, suit you.',
+              'Take medicines as prescribed, even on good days.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'When to see a doctor',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Book a visit if you have frequent cough or wheeze lasting more than a few days, wake at night with symptoms, or find daily activities harder. If you already have asthma, see your doctor when you need your reliever more often.',
+          },
+          {
+            type: 'subheading',
+            text: 'Get emergency care at once if you have any of these symptoms',
+          },
+          {
+            type: 'list',
+            items: [
+              'Breathlessness or wheezing is getting worse quickly',
+              'A reliever inhaler gives no relief',
+              "You're breathless with very little activity",
+              'Speaking is difficult, lips or nails look blue or grey, or the person is confused or very drowsy',
+            ],
+          },
+          {
+            type: 'callout',
+            tone: 'warning',
+            title: 'Call 108 for an ambulance',
+            text: 'In Telangana, call 108 for an ambulance. Follow your asthma action plan while you arrange help. Ask someone else to drive if you need to travel to emergency care.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can allergic asthma be cured?',
+        a: "No, there isn't a cure at present. It can usually be controlled with the right medicines, correct inhaler use and attention to your triggers. Symptoms may fade for long periods and return later, so don't stop treatment without talking to your doctor first.",
+      },
+      {
+        q: 'Is a dust allergy the same as asthma?',
+        a: 'No. A dust allergy is your immune system reacting to something in dust, often dust mites. It may cause only sneezing or itchy eyes. Asthma affects the airways in the lungs. The two often occur together, and a dust allergy can trigger asthma symptoms.',
+      },
+      {
+        q: 'Are inhalers habit-forming?',
+        a: "Asthma inhalers aren't addictive. Many people need them long term because asthma is a long-term condition, much as some people need glasses every day. Inhaled medicines can have side effects, so discuss any concerns with your doctor instead of stopping suddenly.",
+      },
+      {
+        q: 'Can children have allergic asthma?',
+        a: "Yes. Children may cough at night, wheeze, tire quickly during play or avoid running. Young children can wheeze for other reasons too, so a doctor needs to assess them. Share what you've noticed, including videos of breathing sounds if you have them.",
+      },
+      {
+        q: 'Can I exercise if I have asthma?',
+        a: "Usually, yes. Regular activity is good for your health, and well-controlled asthma shouldn't keep most people from it. If running or climbing brings on cough or wheeze, tell your doctor. Your treatment or action plan may need a change.",
+      },
+    ],
+    conclusion: "You don't have to guess what's behind that recurring cough. A consultation can help you find out whether it's asthma, what may be triggering it and how to manage it. Bring your previous reports and every inhaler or medicine you use.",
+    resources: [
+      {
+        label: 'Global Initiative for Asthma summary guide',
+        href: 'https://ginasthma.org/2026-gina-summary-guide/',
+      },
+      {
+        label: 'World Health Organization asthma fact sheet',
+        href: 'https://www.who.int/news-room/fact-sheets/detail/asthma',
+      },
+      { label: 'Pulmonary function testing', href: '/blog/pulmonary-function-test-pft' },
+    ],
+  },
+  {
+    slug: 'pulmonary-function-test-pft',
+    image: {
+      src: '/blog-images/pulmonary-function-test.webp',
+      alt: 'A patient blows into a spirometer while a clinician monitors the test.',
+      width: 1672,
+      height: 941,
+    },
+    title: "Pulmonary Function Test (PFT): Why It's Done and What to Expect",
+    metaTitle: 'Pulmonary Function Test (PFT): Uses, Prep and Results',
+    description: "A pulmonary function test (PFT) shows how well your lungs work. Learn why it's done, how to prepare, what to expect and what the results mean.",
+    category: 'Pulmonology',
+    doctorId: 'doc-1',
+    publishedAt: '2026-12-10',
+    readMinutes: 8,
+    intro: [
+      "Your doctor says, \"Let's do a PFT.\" You nod, then wonder on the way home. Is it a scan? Will it hurt? Do I need to stop my inhaler?",
+      'Pulmonary function tests (PFTs) measure how well your lungs work. During the most common test, spirometry, you blow into a tube connected to a machine. This guide explains why doctors request these tests, how to prepare, what happens during the appointment and what the results mean.',
+    ],
+    quickAnswer: 'Pulmonary function tests measure how well your lungs work. The most common test is spirometry, which measures how much air you can breathe out and how quickly. Ask your clinic how to prepare and whether to change any inhaler use before your test.',
+    sections: [
+      {
+        heading: 'Key takeaways',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'A PFT, also called a lung function test, shows how well your lungs work by measuring how much air you move and how fast.',
+              "The most common type is spirometry. It isn't painful, and you can usually go back to normal activities afterwards.",
+              'Doctors use it to find or track asthma, COPD and other lung problems, and to check the lungs before surgery.',
+              'Ask the clinic how to prepare. You may be told to avoid a big meal, smoking, alcohol and sometimes certain inhalers.',
+              'Results are read together with your symptoms, never as a single number.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What is a pulmonary function test?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'A pulmonary function test checks how well your lungs are working. The American Lung Association says these tests are not painful, and a trained technician guides you through them.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Most people have spirometry. It measures how much air you breathe in, how much you breathe out and how quickly you breathe out. Think of a balloon: spirometry shows how fast yours empties.',
+          },
+          {
+            type: 'paragraph',
+            text: 'A full PFT can include other tests. Your doctor picks the ones that fit your symptoms.',
+          },
+          {
+            type: 'table',
+            headers: ['Test', 'What it shows', 'What you do'],
+            rows: [
+              [
+                'Spirometry',
+                'How much air you can blow out, and how fast',
+                'Breathe in fully, then blow out hard into a mouthpiece',
+              ],
+              [
+                'Bronchodilator test',
+                'Whether airflow improves after an inhaled medicine',
+                'Repeat spirometry after the inhaler, usually about 15 minutes later',
+              ],
+              [
+                'Lung volume test',
+                'How much air your lungs can hold',
+                'Breathe through a mouthpiece, sometimes inside a sealed booth',
+              ],
+              [
+                'Diffusion test',
+                'How well gas passes from the air you breathe into your blood',
+                'Breathe in a gas that holds a tiny amount of carbon monoxide',
+              ],
+              [
+                'Exercise test',
+                'How your lungs cope with activity',
+                'Walk for six minutes, or use a bike or treadmill',
+              ],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: "Not everyone needs every test. A clinic may offer only some of them, so ask which tests you've been advised.",
+          },
+        ],
+      },
+      {
+        heading: 'Why would a doctor advise a PFT?',
+        blocks: [
+          { type: 'paragraph', text: 'Some common reasons:' },
+          {
+            type: 'list',
+            items: [
+              'Cough, wheeze or breathlessness that needs an explanation.',
+              'Finding a lung condition such as asthma, COPD, chronic bronchitis, emphysema or pulmonary fibrosis.',
+              'Tracking a known condition and checking whether your medicines are working.',
+              'Checking your lungs before planned surgery.',
+              'Screening for job-related lung problems, for example after years of dust or fumes at work.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'The Mayo Clinic lists all of these. For asthma, the 2026 GINA guidance says the diagnosis rests on variable symptoms plus evidence that airflow varies, ideally shown by spirometry before and after a bronchodilator.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Spirometry can detect reduced airflow. Your doctor may order other tests to find the cause. A cough that lasts two weeks or more may also need tests such as a sputum test or chest X-ray.',
+          },
+        ],
+      },
+      {
+        heading: 'How to prepare for a PFT',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Your clinic will give its own instructions. The advice below is what trusted sources commonly suggest, and the timings differ from place to place.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Food. Avoid a large meal for at least 2 hours before the test.',
+              "Smoking. The NHS says up to 24 hours before. The American Lung Association says at least six hours. Follow your clinic's rule.",
+              'Alcohol. The NHS advises none for at least 4 hours.',
+              'Clothing. Wear something loose, so a deep breath is easy.',
+              "Inhalers and tablets. You may be asked to skip some inhalers for several hours. The American Lung Association says to continue daily medicines unless you're told otherwise. Ask the clinic which of yours to hold and for how long, and never stop a prescribed medicine on your own.",
+              'What to bring. A list of your medicines, your inhalers and any old chest X-rays or reports.',
+              "If you're unwell. Tell the clinic if you have a chest infection, because it may not be safe to test.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What happens during the test',
+        blocks: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Staff ask about your health and measure your height and weight. They use details such as your age, height and sex to interpret the results.',
+              'You sit next to the machine, and a soft clip goes on your nose.',
+              'You take a deep breath in, seal your lips around the tube and blow out as hard and fast as you can, for several seconds.',
+              'You repeat this at least three times. The best of the close results is used.',
+              'If advised, you take an inhaler, wait about 15 minutes and repeat the test.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: "Spirometry takes 15 to 30 minutes. The NHS says the whole appointment should take no more than an hour. The technician coaches you to keep blowing until your lungs feel empty, so don't worry about doing it wrong.",
+          },
+        ],
+      },
+      {
+        heading: 'Is a PFT safe?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'For most people, yes. You may feel lightheaded, dizzy or briefly short of breath after blowing so hard. These feelings usually pass quickly. Rarely, the test causes more serious breathing trouble.',
+          },
+          {
+            type: 'paragraph',
+            text: 'The test may not be suitable soon after a heart attack or stroke, with some heart conditions or uncontrolled high blood pressure, with a chest infection, or after certain surgery. Tell the staff about any of these before you start.',
+          },
+        ],
+      },
+      {
+        heading: 'What do the results mean?',
+        blocks: [
+          { type: 'paragraph', text: 'The two main numbers from spirometry are:' },
+          {
+            type: 'list',
+            items: [
+              'FVC (forced vital capacity): the most air you can blow out after breathing in fully. A lower value can point to restricted breathing.',
+              'FEV1 (forced expiratory volume in one second) measures how much air you blow out in the first second. A low FEV1/FVC ratio can suggest narrowed airways, as in asthma or COPD.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Your result is compared with a predicted value for someone of your age, height and sex. Some reports show a z-score, which tells you how far your result sits from that average.',
+          },
+          {
+            type: 'paragraph',
+            text: 'If you took an inhaler and your airflow improves, that tells your doctor your airways open with medicine, which helps in judging asthma.',
+          },
+          {
+            type: 'paragraph',
+            text: 'No single number gives a diagnosis. The American Lung Association notes that a person with normal lungs can sometimes have an abnormal value. Your doctor reads the report with your symptoms and examination, and may add other tests.',
+          },
+        ],
+      },
+      {
+        heading: 'What you can do today',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Note when your cough or breathlessness happens and what seems to set it off.',
+              'Gather old X-rays, scans and prescriptions in one folder.',
+              'Ask the clinic what to avoid, and whether to hold any inhaler before the test.',
+              'Keep smoke away from your lungs, including incense and smoke from cooking fires.',
+              'If you smoke, ask your doctor about ways to quit.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'When to see a doctor',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Book a visit if you have a cough or wheeze that keeps going, breathlessness during everyday work, nights broken by cough or breathlessness, or repeated chest infections.',
+          },
+          {
+            type: 'subheading',
+            text: 'Get emergency care at once if you have any of these symptoms',
+          },
+          {
+            type: 'list',
+            items: [
+              'Breathing suddenly becomes severely difficult',
+              'Breathlessness comes with chest pain, fainting or blue lips',
+              "You can't speak in full sentences because of breathlessness",
+            ],
+          },
+          {
+            type: 'callout',
+            tone: 'warning',
+            title: 'Call 108 for an ambulance',
+            text: 'In Telangana, call 108 for an ambulance. Ask someone else to drive if you need to travel to emergency care.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is a pulmonary function test painful?',
+        a: "No. The American Lung Association says these tests aren't painful. You're asked to blow out as hard as you can, which can leave you lightheaded or dizzy for a short time. The technician repeats the blow several times for accuracy, so it can feel tiring. Tell the staff if you feel unwell.",
+      },
+      {
+        q: 'How long does a PFT take?',
+        a: 'Spirometry takes about 15 to 30 minutes, according to Mayo Clinic. If you also take an inhaler and repeat the test, add about 15 minutes. Lung volume or diffusion tests can take longer, so ask the clinic how much time to plan for and whether someone should come with you.',
+      },
+      {
+        q: 'Can I use my inhaler before a PFT?',
+        a: "Ask the clinic first. Some tests need certain inhalers held back for several hours, while others don't. The American Lung Association says to continue daily medicines unless you're told otherwise. Don't stop or skip a prescribed medicine on your own, and bring all your inhalers to the test.",
+      },
+      {
+        q: 'Can a PFT diagnose asthma or COPD?',
+        a: "It's a key part of the diagnosis, but not the whole picture. Spirometry helps diagnose asthma and COPD, and your doctor reads it with your symptoms, history and examination. Other tests, such as a chest X-ray, may be added to look for other causes of your breathing problem.",
+      },
+      {
+        q: 'Can children have a PFT?',
+        a: 'Yes. Trained staff can coach children through breathing tests. Explain what will happen and tell your child that the test usually does not hurt. Ask the clinic ahead of time whether it tests children and whether any medicines need to be held.',
+      },
+    ],
+    conclusion: 'If a cough or breathlessness has hung around, a PFT can turn a vague worry into numbers your doctor can work with. Call the hospital to ask about test availability, preparation and scheduling. Bring your previous reports and every inhaler you use.',
+    resources: [
+      {
+        label: 'NHS guide to spirometry',
+        href: 'https://www.nhs.uk/tests-and-treatments/spirometry/',
+      },
+      {
+        label: 'American Lung Association guide to pulmonary function tests',
+        href: 'https://www.lung.org/lung-health-diseases/lung-procedures-and-tests/lung-function-tests',
+      },
+      { label: 'Allergic asthma symptoms and triggers', href: '/blog/allergic-asthma' },
+    ],
+  },
+  {
+    slug: 'myopia-nearsightedness',
+    image: {
+      src: '/blog-images/myopia.webp',
+      alt: 'An eye specialist examines a patient with a slit lamp.',
+      width: 1280,
+      height: 853,
+    },
+    title: 'Myopia (Nearsightedness): Early Symptoms, Causes, Treatment and Prevention',
+    metaTitle: 'Myopia (Nearsightedness): Symptoms, Causes and Treatment',
+    description: 'Learn the early signs of myopia, what causes blurry distance vision, and how eye examinations, glasses and myopia control can help.',
+    category: 'Ophthalmology',
+    doctorId: 'doc-2',
+    publishedAt: '2026-12-10',
+    readMinutes: 7,
+    intro: [
+      'Have you ever noticed that distant objects look blurry while things nearby appear clear? For example, you may be able to read a book comfortably but struggle to see a classroom board, road signs or television subtitles from a distance. This could be a sign of myopia, commonly known as nearsightedness.',
+      'Myopia is a common vision condition that affects both children and adults. It often develops during childhood and may gradually increase as children grow. Recognising the early symptoms and getting regular eye examinations can help identify myopia and manage changes in vision.',
+      "In this article, let's understand what myopia is, its early warning signs, causes, treatment options and ways to help prevent or control its progression.",
+    ],
+    quickAnswer: 'Myopia, or nearsightedness, makes distant objects look blurry. Squinting at the classroom board or road signs is a common early clue. An eye examination can check for myopia and help you choose the right vision correction or treatment.',
+    sections: [
+      {
+        heading: 'What Is Myopia?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Myopia, or nearsightedness, is a common vision condition in which a person can see nearby objects clearly but distant objects appear blurry. It usually occurs when the eyeball is too long or the cornea has too much curvature, causing light to focus in front of the retina instead of directly on it.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Myopia can be corrected using prescription glasses or contact lenses. Certain treatments can also help slow its progression, particularly in children.',
+          },
+        ],
+      },
+      {
+        heading: 'Common Symptoms, Causes and Treatment Options for Myopia',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Category', 'Details'],
+            rows: [
+              [
+                'Common symptoms',
+                'Blurry distance vision, squinting, headaches and eye strain',
+              ],
+              ['Common causes', 'Genetics, eye growth and environmental factors'],
+              ['Diagnosis', 'Comprehensive eye examinations'],
+              ['Vision correction', 'Prescription glasses and contact lenses'],
+              [
+                'Myopia control',
+                'Specialised lenses, selected contact lenses and prescribed low-dose atropine eye drops',
+              ],
+              [
+                'Prevention and management',
+                'Outdoor activities, regular eye examinations and healthy visual habits',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What Are the Early Symptoms of Myopia?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Recognising the early symptoms of myopia is important, especially in children who may not realise that their vision is becoming blurry.',
+          },
+          { type: 'paragraph', text: 'Some common warning signs include:' },
+          {
+            type: 'list',
+            items: [
+              'Blurry distance vision: Difficulty seeing objects clearly from a distance, such as road signs or classroom boards.',
+              'Frequent squinting: Narrowing the eyes to make distant objects appear clearer.',
+              'Headaches: Experiencing headaches after activities that require visual concentration.',
+              'Eye strain: Feeling tired eyes after reading, studying or using digital screens.',
+              'Sitting close to screens: Children may sit very close to televisions or hold mobile phones close to their faces.',
+              'Difficulty seeing at night: Some people with myopia experience difficulty seeing clearly in low-light conditions.',
+            ],
+          },
+          { type: 'subheading', text: 'Example: How Myopia Can Affect Everyday Life' },
+          {
+            type: 'paragraph',
+            text: 'Imagine a school student who can read textbooks without difficulty but cannot clearly see what the teacher writes on the classroom board.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Initially, the child may think the problem is due to sitting far away. However, if this happens regularly, it could be a sign of myopia.',
+          },
+          {
+            type: 'paragraph',
+            text: 'An eye examination can help identify whether the child needs vision correction.',
+          },
+        ],
+      },
+      {
+        heading: 'What Causes Myopia?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Myopia develops when the shape of the eye causes light to focus in front of the retina rather than directly on it.',
+          },
+          { type: 'paragraph', text: 'Several factors may contribute to its development:' },
+          { type: 'subheading', text: '1. Genetics' },
+          {
+            type: 'paragraph',
+            text: 'Children with one or both parents who have myopia are more likely to develop the condition.',
+          },
+          { type: 'subheading', text: '2. Excessive near work' },
+          {
+            type: 'paragraph',
+            text: 'Spending long periods reading, studying or focusing on nearby objects may be associated with myopia development and progression.',
+          },
+          { type: 'subheading', text: '3. Increased screen time' },
+          {
+            type: 'paragraph',
+            text: 'Extended screen use can contribute to visual discomfort and may be associated with increased myopia risk, particularly when it replaces outdoor activities.',
+          },
+          { type: 'subheading', text: '4. Limited outdoor activities' },
+          {
+            type: 'paragraph',
+            text: 'Studies suggest that spending more time outdoors, particularly during childhood, can help reduce the risk of developing myopia.',
+          },
+        ],
+      },
+      {
+        heading: 'What Are the Treatment Options for Myopia?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "Myopia treatment depends on a person's age, eye condition and prescription. The main goal is to improve clear vision and, particularly in children, manage the progression of myopia.",
+          },
+          { type: 'subheading', text: '1. Prescription Glasses' },
+          {
+            type: 'paragraph',
+            text: 'Glasses are one of the most common ways to correct myopia. They use specially prescribed lenses to help focus light correctly on the retina, making distant objects appear clearer.',
+          },
+          { type: 'subheading', text: '2. Contact Lenses' },
+          {
+            type: 'paragraph',
+            text: 'Contact lenses can provide clear vision without wearing glasses. They must be prescribed and used with proper hygiene and care.',
+          },
+          { type: 'subheading', text: '3. Myopia Control Treatment' },
+          {
+            type: 'paragraph',
+            text: 'For children whose myopia is progressing, an eye specialist may recommend specific myopia-control options, such as:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Specially designed spectacle lenses.',
+              'Certain specialised contact lenses.',
+              'Low-dose atropine eye drops under medical supervision.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'These options aim to slow myopia progression. Their suitability depends on the individual patient.',
+          },
+          { type: 'subheading', text: '4. Laser Vision Correction' },
+          {
+            type: 'paragraph',
+            text: 'Laser vision correction is generally considered for adults whose prescription is stable and who meet the required eye-health criteria',
+          },
+          {
+            type: 'paragraph',
+            text: 'These procedures reshape the cornea to correct refractive errors. However, they are not suitable for everyone, and an eye specialist must assess eligibility. Laser surgery does not necessarily stop the underlying progression of myopia.',
+          },
+        ],
+      },
+      {
+        heading: 'Experiencing Myopia Symptoms? Consult an Eye Specialist in Nizamabad',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "If you are experiencing blurry distance vision, frequent squinting, headaches or difficulty seeing objects clearly, don't ignore these symptoms. An eye examination can help identify whether you have myopia and determine the appropriate treatment. Visit RP Hospital in Nizamabad to consult an eye specialist and book an appointment for a proper eye examination and medical guidance.",
+          },
+        ],
+      },
+      {
+        heading: 'How Can You Prevent or Control Myopia?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Although myopia cannot always be prevented, certain habits may help reduce the risk of developing it during childhood and support better eye health.',
+          },
+          { type: 'subheading', text: '1. Spend More Time Outdoors' },
+          {
+            type: 'paragraph',
+            text: 'Encourage children to spend time outdoors every day. Outdoor activities are associated with a lower risk of developing myopia.',
+          },
+          { type: 'subheading', text: '2. Follow Healthy Screen Habits' },
+          {
+            type: 'paragraph',
+            text: 'Avoid holding mobile phones or tablets too close to the eyes. Encourage regular breaks during prolonged screen use.',
+          },
+          { type: 'subheading', text: '3. Maintain Proper Reading Distance' },
+          {
+            type: 'paragraph',
+            text: 'Keep books and digital devices at a comfortable viewing distance instead of holding them very close to the face.',
+          },
+          { type: 'subheading', text: '4. Get Regular Eye Examinations' },
+          {
+            type: 'paragraph',
+            text: 'Regular eye checkups can help identify changes in vision early, particularly in children with a family history of myopia.',
+          },
+          { type: 'subheading', text: '5. Follow the Prescribed Treatment' },
+          {
+            type: 'paragraph',
+            text: 'If an eye specialist prescribes glasses, contact lenses or myopia-control treatment, follow the recommended instructions and attend follow-up appointments.',
+          },
+        ],
+      },
+      {
+        heading: 'Myopia vs Normal Vision: What Is the Difference?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Understanding the difference between normal vision and myopia can help identify why some people struggle to see distant objects.',
+          },
+          {
+            type: 'table',
+            headers: ['Feature', 'Normal Vision', 'Myopia'],
+            rows: [
+              ['Distant vision', 'Usually clear', 'Blurry'],
+              ['Near vision', 'Usually clear', 'Often clear'],
+              ['Focusing of light', 'On the retina', 'In front of the retina'],
+              ['Glasses', 'May not be needed', 'May be needed for clear distance vision'],
+              [
+                'Common signs',
+                'No distance-blurring symptoms',
+                'Squinting and blurry distance vision',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How Is Myopia Diagnosed? Understanding the Eye Examination Process',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'If you or your child experiences blurry distance vision, an eye examination can help identify whether myopia is present.',
+          },
+          { type: 'paragraph', text: 'A typical eye examination may involve the following steps:' },
+          { type: 'subheading', text: 'Step 1: Discuss Vision Problems' },
+          {
+            type: 'paragraph',
+            text: 'The eye specialist may ask about symptoms, family history and any difficulty seeing distant objects.',
+          },
+          { type: 'subheading', text: 'Step 2: Vision Clarity Test' },
+          {
+            type: 'paragraph',
+            text: 'You may be asked to read letters or symbols from an eye chart to assess how clearly you can see.',
+          },
+          { type: 'subheading', text: 'Step 3: Refraction Test' },
+          {
+            type: 'paragraph',
+            text: 'This test helps determine the correct lens power needed to improve your vision.',
+          },
+          { type: 'subheading', text: 'Step 4: Comprehensive Eye Test' },
+          {
+            type: 'paragraph',
+            text: 'The specialist may examine the health of your eyes and check for other vision-related problems.',
+          },
+          { type: 'subheading', text: 'Step 5: Treatment Recommendations' },
+          {
+            type: 'paragraph',
+            text: 'Based on the test results, the eye specialist may recommend glasses, contact lenses or suitable myopia-control options.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What are the first signs of myopia?',
+        a: 'The first signs of myopia commonly include blurry distance vision, squinting, headaches and difficulty seeing distant objects clearly.',
+      },
+      {
+        q: 'Can myopia be cured permanently?',
+        a: 'Myopia can be corrected using glasses, contact lenses or suitable refractive surgery. However, these methods do not necessarily eliminate the underlying tendency of the eye to develop myopia.',
+      },
+      {
+        q: 'Does myopia get worse with age?',
+        a: 'Myopia often progresses during childhood and adolescence. It commonly stabilises in early adulthood, although progression can continue in some people.',
+      },
+      {
+        q: 'Can mobile phones cause myopia?',
+        a: 'Extended near work and screen use may be associated with myopia development, particularly when combined with limited outdoor time. Screen use alone is not established as the only cause.',
+      },
+      {
+        q: 'Can eye exercises cure myopia?',
+        a: "No. Eye exercises cannot reverse the structural changes responsible for myopia or permanently reduce the eye's prescription.",
+      },
+      {
+        q: 'Can children outgrow myopia?',
+        a: 'Most children do not simply outgrow myopia. Their prescription may change as they grow, so regular eye examinations are important.',
+      },
+      {
+        q: 'How can parents help prevent myopia in children?',
+        a: 'Parents can encourage outdoor activities, healthy screen habits, appropriate reading distances and regular eye examinations. These habits may help reduce the risk of myopia or support its management.',
+      },
+      {
+        q: 'What happens if myopia is left untreated?',
+        a: 'Uncorrected myopia can make everyday activities difficult, including reading distant signs, driving and classroom learning. High myopia can also increase the risk of certain eye conditions, so regular eye examinations are important.',
+      },
+    ],
+    conclusion: 'Myopia is a common vision condition, but recognising its early symptoms can make a meaningful difference in managing eye health. Blurry distance vision, frequent squinting and headaches should not be ignored, particularly in children. With regular eye examinations, appropriate vision correction and healthy daily habits, people with myopia can maintain clearer vision and manage its progression. If you or your child experiences blurry distance vision or other symptoms of myopia, consult RP Hospital specialists in Nizamabad for an eye examination and appropriate medical guidance.',
+    resources: [
+      {
+        label: 'National Eye Institute guide to nearsightedness',
+        href: 'https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/nearsightedness-myopia',
+      },
+    ],
+  },
+  {
+    slug: 'chalazion-causes-symptoms-treatment',
+    image: {
+      src: '/blog-images/chalazion.webp',
+      alt: 'An eye specialist examines a patient’s eyelid.',
+      width: 960,
+      height: 600,
+    },
+    title: 'What Is a Chalazion? Causes, Symptoms, Treatment and Removal of Eyelid Lumps',
+    metaTitle: 'What Is a Chalazion? Causes, Symptoms, Treatment & Removal',
+    description: 'What is a chalazion? Learn about its causes, symptoms, treatment and removal. Find out when an eyelid lump needs medical attention.',
+    category: 'Ophthalmology',
+    doctorId: 'doc-2',
+    publishedAt: '2026-12-10',
+    readMinutes: 8,
+    intro: [
+      'Have you ever noticed a small lump or swelling on your upper or lower eyelid? Sometimes, it may appear suddenly, while in other cases, it develops gradually over several days.',
+      'One possible reason for this type of eyelid lump is a chalazion.',
+      'A chalazion is a small lump that develops when an oil-producing gland in the eyelid becomes blocked. Although it is usually not painful, it can sometimes cause discomfort, swelling or blurred vision if it becomes large.',
+      'Many people wonder whether a chalazion will disappear on its own, whether eye drops can treat it or whether surgery is necessary.',
+      'Understanding the causes, symptoms and treatment options for a chalazion can help you recognise the condition early and know when to seek medical advice.',
+    ],
+    quickAnswer: 'A chalazion is a usually painless eyelid lump caused by a blocked oil gland. A clean, comfortably warm compress may help it drain. See an eye specialist if the lump grows, affects vision, persists or repeatedly returns in the same place.',
+    sections: [
+      {
+        heading: 'What Is a Chalazion?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'A chalazion is a small, usually painless lump that develops on the eyelid due to blockage of an oil-producing gland. It can occur on the upper or lower eyelid. Some chalazia improve with warm compresses and proper eyelid care, while persistent or large lumps may require medical treatment from an eye specialist.',
+          },
+        ],
+      },
+      {
+        heading: 'Understanding Chalazion: Causes, Symptoms and Treatment',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Category', 'Details'],
+            rows: [
+              ['Medical condition', 'Chalazion'],
+              ['Common appearance', 'Small lump on the upper or lower eyelid'],
+              ['Main cause', 'Blockage of an oil-producing eyelid gland'],
+              ['Common symptoms', 'Eyelid swelling, lump and mild discomfort'],
+              ['Pain', 'Usually painless, but may become tender'],
+              ['Home care', 'Warm compresses and gentle eyelid hygiene'],
+              ['Treatment', 'Depends on the size, duration and severity'],
+              ['Medical consultation', 'Eye specialist or ophthalmologist'],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What Causes a Chalazion?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'A chalazion develops when one of the small oil-producing glands (meibomian glands) in the eyelid becomes blocked. These glands release oil that helps prevent tears from evaporating too quickly and keeps the eye surface lubricated.',
+          },
+          {
+            type: 'paragraph',
+            text: 'When the oil cannot drain properly, it builds up inside the gland and causes a lump to develop.',
+          },
+          { type: 'paragraph', text: 'Some factors associated with chalazion include:' },
+          {
+            type: 'list',
+            items: [
+              'Blocked oil glands: Thickened oil or blockage can prevent normal drainage.',
+              'Blepharitis: Inflammation along the eyelid edges can increase the risk of blocked glands.',
+              'Previous chalazion: People who have experienced a chalazion before may develop another one.',
+              'Certain skin conditions: Conditions such as rosacea may increase the likelihood of eyelid gland problems.',
+              'Eyelid inflammation: Ongoing irritation or inflammation can contribute to gland blockage.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'A chalazion is not usually caused by an infection, although it can sometimes become inflamed.',
+          },
+        ],
+      },
+      {
+        heading: 'What Are the Common Symptoms of Chalazion?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The symptoms of chalazion can vary depending on the size and location of the lump.',
+          },
+          { type: 'paragraph', text: 'Common signs include:' },
+          {
+            type: 'list',
+            items: [
+              'A small lump on the upper or lower eyelid.',
+              'Swelling around the affected eyelid.',
+              'Mild tenderness or discomfort.',
+              'Redness around the lump.',
+              'A feeling of heaviness in the eyelid.',
+              'Blurred vision if a large lump presses against the eye.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'In many cases, the lump develops slowly and may not cause pain.',
+          },
+          {
+            type: 'paragraph',
+            text: 'If the eyelid lump continues to grow, does not improve with home care or repeatedly develops in the same location, consult an eye specialist for a proper examination .',
+          },
+        ],
+      },
+      {
+        heading: 'Chalazion Treatment: How Can It Be Managed?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Chalazion treatment depends on the size of the lump, how long it has been present and whether it is causing discomfort or affecting vision.',
+          },
+          { type: 'subheading', text: '1. Warm Compress' },
+          {
+            type: 'paragraph',
+            text: 'Applying a clean, comfortably warm compress over the closed eyelid can help soften the blocked oil and encourage natural drainage.',
+          },
+          {
+            type: 'paragraph',
+            text: 'A warm compress can be applied for around 10–15 minutes, several times a day. Avoid using excessively hot water because it can burn the delicate eyelid skin.',
+          },
+          { type: 'subheading', text: '2. Proper Eyelid Hygiene' },
+          {
+            type: 'paragraph',
+            text: 'Keeping the eyelids clean may help reduce irritation and support eyelid health.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Gently clean the eyelid area using a clean cloth and avoid rubbing the affected eye.',
+          },
+          { type: 'subheading', text: '3. Medical Treatment' },
+          {
+            type: 'paragraph',
+            text: 'If the chalazion does not improve, an eye specialist may recommend additional treatment after examining the eyelid.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Treatment depends on the individual condition. Eye drops or ointments are not routinely required for every chalazion, particularly when there is no associated infection.',
+          },
+          {
+            type: 'paragraph',
+            text: 'If the lump does not improve or continues to cause discomfort, consulting an eye specialist is important. Patients in Nizamabad can explore the doctors at RP Hospital https://rphospitals.in/doctors and choose a suitable doctor for an eye examination and treatment guidance.',
+          },
+          { type: 'subheading', text: '4. Chalazion Removal' },
+          {
+            type: 'paragraph',
+            text: 'If a chalazion becomes large, persistent or affects vision, an eye specialist may recommend a minor procedure called incision and curettage.',
+          },
+          {
+            type: 'paragraph',
+            text: 'During this procedure, the doctor makes a small incision, usually on the inner surface of the eyelid, and removes the blocked material. The procedure is generally performed under local anaesthesia.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Your eye specialist will examine the condition and explain whether this procedure is necessary.',
+          },
+          {
+            type: 'callout',
+            tone: 'warning',
+            text: 'Never try to squeeze, puncture or remove a chalazion yourself, as this can cause further irritation, injury or infection.',
+          },
+        ],
+      },
+      {
+        heading: 'Example: When Should You See a Doctor for a Chalazion?',
+        blocks: [
+          { type: 'paragraph', text: 'Consider this example:' },
+          {
+            type: 'paragraph',
+            text: 'A person notices a small, painless lump on the upper eyelid. Initially, they may ignore it because it does not affect their daily activities.',
+          },
+          {
+            type: 'paragraph',
+            text: 'After some time, the lump becomes larger and starts causing discomfort when blinking.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Instead of trying to squeeze the lump or using random eye drops, the person visits an eye specialist. After examining the eyelid, the doctor identifies the cause and recommends suitable treatment.',
+          },
+          {
+            type: 'paragraph',
+            text: 'This is why an eye examination is important when an eyelid lump persists or changes.',
+          },
+        ],
+      },
+      {
+        heading: 'Why Is Early Evaluation of an Eyelid Lump Important?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Getting an eyelid lump examined by an eye specialist can help identify the underlying condition and determine the appropriate treatment.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Understand the actual reason for eyelid swelling.',
+              'Distinguish a chalazion from other eyelid conditions.',
+              'Receive appropriate treatment based on the condition.',
+              'Avoid unsafe home remedies and self-treatment.',
+              'Identify recurring eyelid problems.',
+              'Reduce the risk of prolonged discomfort or vision-related problems.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Not every chalazion requires surgery. An eye specialist can determine whether home care, medical management or a minor procedure is appropriate.',
+          },
+        ],
+      },
+      {
+        heading: 'Chalazion vs Stye: What Is the Difference?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Many people confuse a chalazion with a stye because both can cause a bump on the eyelid. However, they are different conditions.',
+          },
+          {
+            type: 'table',
+            headers: ['Feature', 'Chalazion', 'Stye'],
+            rows: [
+              ['Main cause', 'Blocked oil gland', 'Usually a bacterial infection'],
+              ['Appearance', 'Usually a firm lump', 'Often a red, swollen bump'],
+              ['Pain', 'Usually painless', 'Usually painful or tender'],
+              ['Location', 'Upper or lower eyelid', 'Often near the eyelash line'],
+              ['Development', 'Usually develops gradually', 'Often develops more suddenly'],
+              [
+                'Treatment',
+                'Warm compresses and sometimes medical procedures',
+                'Warm compresses and sometimes medical treatment',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How Is Chalazion Evaluated and Treated?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'If you visit an eye specialist for an eyelid lump, the evaluation generally involves the following steps:',
+          },
+          { type: 'subheading', text: 'Step 1: Discuss your symptoms' },
+          {
+            type: 'paragraph',
+            text: 'The doctor may ask when the lump first appeared, whether it is painful and whether you have experienced similar problems before.',
+          },
+          { type: 'subheading', text: 'Step 2: Examine the eyelid' },
+          {
+            type: 'paragraph',
+            text: 'The doctor examines the affected eyelid and checks the size, location and appearance of the lump.',
+          },
+          { type: 'subheading', text: 'Step 3: Identify the condition' },
+          {
+            type: 'paragraph',
+            text: 'Based on the examination, the doctor determines whether the lump is a chalazion, stye or another eyelid condition.',
+          },
+          { type: 'subheading', text: 'Step 4: Recommend suitable treatment' },
+          {
+            type: 'paragraph',
+            text: 'Depending on the findings, the doctor may suggest warm compresses, eyelid care, medical treatment or a minor removal procedure.',
+          },
+          { type: 'subheading', text: 'Step 5: Follow-up if required' },
+          {
+            type: 'paragraph',
+            text: 'If the lump persists or returns, further examination may be recommended.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is a chalazion in the eye?',
+        a: 'A chalazion is a small lump that develops on the eyelid when an oil-producing gland becomes blocked. It is usually painless but can sometimes cause swelling and discomfort.',
+      },
+      {
+        q: 'What are the main causes of chalazion?',
+        a: 'Chalazion usually develops due to blockage of an oil gland in the eyelid. Blepharitis, previous chalazia and certain skin conditions may also increase the risk.',
+      },
+      {
+        q: 'Can a chalazion go away on its own?',
+        a: 'Yes. Many chalazia improve naturally over time. Warm compresses and proper eyelid hygiene may help. However, persistent lumps should be examined by an eye specialist.',
+      },
+      {
+        q: 'How long does a chalazion take to disappear?',
+        a: 'The healing time varies from person to person. Many chalazia improve within a few weeks, while some may take longer to disappear completely. If the lump persists or becomes larger, consult an eye specialist.',
+      },
+      {
+        q: 'Is chalazion painful?',
+        a: 'A chalazion is generally painless. However, it may cause mild tenderness or discomfort, especially if there is associated inflammation.',
+      },
+      {
+        q: 'Can I treat a chalazion at home?',
+        a: 'Yes. Applying a clean, warm compress to the closed eyelid for 10–15 minutes, around 3–5 times a day, may help soften the blocked oil and encourage drainage. Avoid squeezing the lump or using unprescribed eye drops.',
+      },
+      {
+        q: 'Does chalazion require surgery?',
+        a: 'No. Most chalazia do not require surgery. A minor removal procedure may be recommended if the lump is large, persistent or causing problems.',
+      },
+      {
+        q: 'Can chalazion affect eyesight?',
+        a: 'A large chalazion may press against the eye and temporarily affect vision. If you notice blurred vision, consult an eye specialist.',
+      },
+      {
+        q: 'What is the difference between chalazion and a stye?',
+        a: 'A chalazion usually develops due to a blocked oil gland and is generally painless. A stye is usually an infection and often causes a painful, red bump.',
+      },
+      {
+        q: 'When should I consult an eye specialist for chalazion?',
+        a: 'Consult an eye specialist if the eyelid lump continues to grow, does not improve, repeatedly develops in the same location or causes discomfort. Seek prompt medical attention if you experience vision changes, significant pain or spreading redness and swelling.',
+      },
+    ],
+    conclusion: 'A chalazion is a common eyelid condition that develops when an oil-producing gland becomes blocked. Although many cases improve with warm compresses and proper eyelid hygiene, some persistent or large lumps may require medical evaluation or a minor removal procedure. Recognising the symptoms and understanding the available treatment options can help you take appropriate steps to protect your eye health. If you experience persistent eyelid swelling, a growing lump or other eye-related discomfort, consult an eye specialist at RP Hospital in Nizamabad for an eye examination and appropriate treatment guidance.',
+    resources: [
+      {
+        label: 'American Academy of Ophthalmology guidance on chalazion and stye treatment',
+        href: 'https://www.aao.org/eye-health/diseases/chalazion-stye-treatment',
+      },
+    ],
+  },
   {
     slug: 'pulmonologist-in-nizamabad',
     title: 'Pulmonologist in Nizamabad: When to See a Lung Specialist and What to Expect',

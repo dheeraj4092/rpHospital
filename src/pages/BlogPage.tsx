@@ -35,7 +35,7 @@ export default function BlogPage() {
       />
       <PageHero
         title="Health Blog"
-        subtitle="Practical, doctor-led guides on symptoms, tests and treatment from our specialists in Nizamabad."
+        subtitle="Practical guides on symptoms, tests and treatment for patients and families in Nizamabad."
         tag="Patient Education"
         icon={IconArticle}
         iconColor="#0EA5E9"
@@ -56,50 +56,62 @@ export default function BlogPage() {
               >
                 <Link
                   to={`/blog/${post.slug}`}
-                  className="group flex flex-col h-full rounded-2xl p-6 sm:p-8 no-underline transition-shadow hover:shadow-[0_12px_32px_rgba(26,36,114,0.12)]"
+                  className="group flex flex-col h-full overflow-hidden rounded-2xl no-underline transition-shadow hover:shadow-[0_12px_32px_rgba(26,36,114,0.12)]"
                   style={{ border: '1px solid #E5E9FF', backgroundColor: '#FAFBFF' }}
                 >
-                  <div className="flex items-center gap-3 mb-4 flex-wrap">
-                    <span
-                      className="text-[11px] font-bold uppercase tracking-[0.1em] px-3 py-1 rounded-full"
-                      style={{ fontFamily: 'var(--font-inter)', color: '#0369A1', backgroundColor: '#E0F2FE' }}
+                  {post.image && (
+                    <img
+                      src={post.image.src}
+                      alt=""
+                      width={post.image.width}
+                      height={post.image.height}
+                      loading="lazy"
+                      className="aspect-video w-full object-cover"
+                    />
+                  )}
+                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                    <div className="flex items-center gap-3 mb-4 flex-wrap">
+                      <span
+                        className="text-[11px] font-bold uppercase tracking-[0.1em] px-3 py-1 rounded-full"
+                        style={{ fontFamily: 'var(--font-inter)', color: '#0369A1', backgroundColor: '#E0F2FE' }}
+                      >
+                        {post.category}
+                      </span>
+                      <span
+                        className="flex items-center gap-1 text-[12px] font-medium"
+                        style={{ fontFamily: 'var(--font-inter)', color: 'var(--color-text-muted)' }}
+                      >
+                        <IconClockHour4 size={14} />
+                        {post.readMinutes} min read
+                      </span>
+                    </div>
+                    <h2
+                      className="text-[19px] sm:text-[22px] font-extrabold leading-[1.3] mb-3 transition-colors group-hover:text-[#F7941D]"
+                      style={{ fontFamily: 'var(--font-manrope)', color: 'var(--color-brand-navy)' }}
                     >
-                      {post.category}
-                    </span>
-                    <span
-                      className="flex items-center gap-1 text-[12px] font-medium"
-                      style={{ fontFamily: 'var(--font-inter)', color: 'var(--color-text-muted)' }}
+                      {post.title}
+                    </h2>
+                    <p
+                      className="text-[14px] sm:text-[15px] font-medium leading-[1.7] mb-6 flex-1"
+                      style={{ fontFamily: 'var(--font-manrope)', color: 'var(--color-text-muted)' }}
                     >
-                      <IconClockHour4 size={14} />
-                      {post.readMinutes} min read
-                    </span>
-                  </div>
-                  <h2
-                    className="text-[19px] sm:text-[22px] font-extrabold leading-[1.3] mb-3 transition-colors group-hover:text-[#F7941D]"
-                    style={{ fontFamily: 'var(--font-manrope)', color: 'var(--color-brand-navy)' }}
-                  >
-                    {post.title}
-                  </h2>
-                  <p
-                    className="text-[14px] sm:text-[15px] font-medium leading-[1.7] mb-6 flex-1"
-                    style={{ fontFamily: 'var(--font-manrope)', color: 'var(--color-text-muted)' }}
-                  >
-                    {post.description}
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="text-[12px] font-semibold"
-                      style={{ fontFamily: 'var(--font-inter)', color: 'var(--color-text-muted)' }}
-                    >
-                      {formatBlogDate(post.publishedAt)}
-                    </span>
-                    <span
-                      className="flex items-center gap-1 text-[14px] font-bold"
-                      style={{ fontFamily: 'var(--font-manrope)', color: 'var(--color-brand-orange)' }}
-                    >
-                      Read article
-                      <IconArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                    </span>
+                      {post.description}
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <span
+                        className="text-[12px] font-semibold"
+                        style={{ fontFamily: 'var(--font-inter)', color: 'var(--color-text-muted)' }}
+                      >
+                        {formatBlogDate(post.publishedAt)}
+                      </span>
+                      <span
+                        className="flex items-center gap-1 text-[14px] font-bold"
+                        style={{ fontFamily: 'var(--font-manrope)', color: 'var(--color-brand-orange)' }}
+                      >
+                        Read article
+                        <IconArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </motion.div>
